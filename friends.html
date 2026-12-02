@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Best Friends</title>
+  <link rel="stylesheet" href="/workspaces/For-my-friends/friends.css" />
+</head>
+<body class="theme-neutral">
+  <!-- Ambient floating particles -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- SCREEN 1: LANDING -->
+  <main class="view active" id="landing-view">
+    <div class="card landing-card">
+      <p class="eyebrow">A Little Corner Just For You Two</p>
+      <h1>Two Letters, Two Secrets</h1>
+      <p class="subtitle">Choose your envelope and enter your password to unlock.</p>
+
+      <div class="button-group">
+        <button class="env-btn btn-girly" data-target="friend1">
+          <span class="btn-icon">✦</span>
+          <span class="btn-label">Letter One</span>
+          <span class="btn-hint">Pink &amp; Sky</span>
+        </button>
+
+        <button class="env-btn btn-fire" data-target="friend2">
+          <span class="btn-icon">🔥</span>
+          <span class="btn-label">Letter Two</span>
+          <span class="btn-hint">Gold &amp; Ember</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2: PASSWORD MODAL -->
+  <section class="view" id="password-view" aria-live="polite">
+    <div class="card password-card" id="password-card">
+      <button class="back-link" id="back-from-pw">← Back</button>
+      <div class="lock-badge" id="lock-badge">🔒</div>
+      <h2 id="pw-title">Enter Password</h2>
+      <p class="subtitle" id="pw-subtitle">This letter is locked just for you.</p>
+
+      <form id="pw-form" autocomplete="off">
+        <input
+          type="password"
+          id="pw-input"
+          placeholder="Type your secret password..."
+          required
+        />
+        <p class="error-msg" id="error-msg"></p>
+        <button type="submit" class="submit-btn" id="unlock-btn">Unlock Letter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: LETTER 1 (PINK-BLUE GIRLY THEME) -->
+  <article class="view" id="letter-friend1">
+    <div class="card letter-card">
+      <button class="back-link" data-back>← Back to Envelopes</button>
+      <header class="letter-header">
+        <span class="letter-tag">For You ✦</span>
+        <h2>To My Best Friend</h2>
+      </header>
+
+      <div class="letter-body">
+        <!-- =========================================================
+             EDIT FRIEND 1 LETTER BELOW (Password: jojomamamiya)
+             Add more <p>...</p> tags for extra paragraphs!
+             ========================================================= -->
+        <p>
+          Having you as my best friend is honestly one of the luckiest things in my life. Through every chaotic late-night talk, random laugh attack, and quiet moment when things felt heavy, you have always been my safe space and brightest comfort. Thank you for showing up exactly as you are and making every ordinary day feel a little more magical.
+        </p>
+        <!-- ========================================================= -->
+      </div>
+
+      <footer class="letter-footer">
+        <p>Always in your corner ♡</p>
+      </footer>
+    </div>
+  </article>
+
+  <!-- SCREEN 4: LETTER 2 (YELLOW-ORANGE FIERY THEME) -->
+  <article class="view" id="letter-friend2">
+    <div class="card letter-card">
+      <button class="back-link" data-back>← Back to Envelopes</button>
+      <header class="letter-header">
+        <span class="letter-tag">For You 🔥</span>
+        <h2>To My Day-One</h2>
+      </header>
+
+      <div class="letter-body">
+        <!-- =========================================================
+             EDIT FRIEND 2 LETTER BELOW (Password: Marq)
+             Add more <p>...</p> tags for extra paragraphs!
+             ========================================================= -->
+        <p>
+          You bring an energy into my life that nobody else can ever match—bold, loyal, and unstoppable no matter what gets thrown our way. From our wildest ideas to the moments we just had to push through together, I am endlessly grateful to have someone like you riding alongside me. Keep burning bright, because the world is better with your fire in it.
+        </p>
+        <!-- ========================================================= -->
+      </div>
+
+      <footer class="letter-footer">
+        <p>Ride or die, always 🔥</p>
+      </footer>
+    </div>
+  </article>
+
+  <script src="/workspaces/For-my-friends/friends.js"></script>
+</body>
+</html>
