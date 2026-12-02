@@ -95,18 +95,12 @@ for (let i = 0; i < 22; i++) {
 }
 
 const bgMusic = document.getElementById("bg-music");
-const musicToggle = document.getElementById("music-toggle");
 bgMusic.volume = 0.4;
 
-function updateMusicBtn() {
-  musicToggle.textContent = bgMusic.paused ? "🔇 Play Music" : "🔊 Pause Music";
+function startBackgroundMusic() {
+  if (!bgMusic || !bgMusic.paused) return;
+  bgMusic.play().catch(() => {});
 }
 
-musicToggle.addEventListener("click", () => {
-  if (bgMusic.paused) {
-    bgMusic.play();
-  } else {
-    bgMusic.pause();
-  }
-  updateMusicBtn();
-});
+document.addEventListener("pointerdown", startBackgroundMusic, { once: true });
+document.addEventListener("keydown", startBackgroundMusic, { once: true });
