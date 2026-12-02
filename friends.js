@@ -93,3 +93,20 @@ for (let i = 0; i < 22; i++) {
   dot.style.animationDelay = `${Math.random() * 8}s`;
   particleContainer.appendChild(dot);
 }
+
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
+bgMusic.volume = 0.4;
+
+function updateMusicBtn() {
+  musicToggle.textContent = bgMusic.paused ? "🔇 Play Music" : "🔊 Pause Music";
+}
+
+musicToggle.addEventListener("click", () => {
+  if (bgMusic.paused) {
+    bgMusic.play();
+  } else {
+    bgMusic.pause();
+  }
+  updateMusicBtn();
+});
