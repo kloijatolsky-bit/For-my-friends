@@ -25,6 +25,53 @@ const pwSubtitle = document.getElementById("pw-subtitle");
 const errorMsg = document.getElementById("error-msg");
 const passwordCard = document.getElementById("password-card");
 
+// Background Music Setup
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
+bgMusic.volume = 0.45;
+
+function updateMusicButton() {
+  musicToggle.textContent = bgMusic.paused ? "🔇 Play Music" : "🔊 Playing";
+}
+
+function tryPlayMusic() {
+  if (!bgMusic.paused) return;
+  bgMusic
+    .play()
+    .then(() => {
+      updateMusicButton();
+    })
+    .catch((err) => {
+      console.warn("Audio playback waiting or file issue:", err);
+      updateMusicButton();
+    });
+}
+
+// Start music automatically on first click or keypress anywhere
+document.addEventListener("click", tryPlayMusic);
+document.addEventListener("keydown", tryPlayMusic);
+
+// Manual toggle button
+musicToggle.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (bgMusic.paused) {
+    bgMusic
+      .play()
+      .then(updateMusicButton)
+      .catch(() => {
+        musicToggle.textContent = "⚠️ Rubia.mp3 not found";
+      });
+  } else {
+    bgMusic.pause();
+    updateMusicButton();
+  }
+});
+
+// Alert if Rubia.mp3 fails to load
+bgMusic.addEventListener("error", () => {
+  musicToggle.textContent = "⚠️ Rubia.mp3 missing";
+});
+
 function showView(viewId, themeClass = "theme-neutral") {
   views.forEach((v) => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
@@ -34,6 +81,7 @@ function showView(viewId, themeClass = "theme-neutral") {
 // Handle Envelope Button Clicks
 document.querySelectorAll(".env-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
+    tryPlayMusic();
     selectedKey = btn.dataset.target;
     const config = LETTERS[selectedKey];
 
@@ -50,6 +98,7 @@ document.querySelectorAll(".env-btn").forEach((btn) => {
 // Handle Password Submission
 pwForm.addEventListener("submit", (e) => {
   e.preventDefault();
+  tryPlayMusic();
   if (!selectedKey) return;
 
   const config = LETTERS[selectedKey];
@@ -61,7 +110,7 @@ pwForm.addEventListener("submit", (e) => {
   } else {
     errorMsg.textContent = "Wrong password — try again!";
     passwordCard.classList.remove("shake");
-    void passwordCard.offsetWidth; // trigger reflow to restart animation
+    void passwordCard.offsetWidth;
     passwordCard.classList.add("shake");
     pwInput.select();
   }
