@@ -93,14 +93,3 @@ for (let i = 0; i < 22; i++) {
   dot.style.animationDelay = `${Math.random() * 8}s`;
   particleContainer.appendChild(dot);
 }
-
-const bgMusic = document.getElementById("bg-music");
-bgMusic.volume = 0.4;
-
-function startBackgroundMusic() {
-  if (!bgMusic || !bgMusic.paused) return;
-  bgMusic.play().catch(() => {});
-}
-
-document.addEventListener("pointerdown", startBackgroundMusic, { once: true });
-document.addEventListener("keydown", startBackgroundMusic, { once: true });
